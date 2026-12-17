@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0b0b0f">
+    <meta name="description" content="SonicFlow — immersive music streaming experience">
+
+    <title>SonicFlow — Music Without Limits</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="waves"></i>
+            </div>
+
+            <span class="brand-name">Sonic<span>Flow</span></span>
+
+            <button class="sidebar-close" id="sidebarClose">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+
+        <nav class="main-navigation">
+
+            <p class="nav-label">DISCOVER</p>
+
+            <button class="nav-item active" data-page="home">
+                <i data-lucide="house"></i>
+                <span>Home</span>
+            </button>
+
+            <button class="nav-item" data-page="search">
+                <i data-lucide="search"></i>
+                <span>Search</span>
+            </button>
+
+            <button class="nav-item" data-page="library">
+                <i data-lucide="library"></i>
+                <span>Your Library</span>
+            </button>
+
+
+            <p class="nav-label library-label">YOUR MUSIC</p>
+
+            <button class="nav-item" data-page="liked">
+                <i data-lucide="heart"></i>
+                <span>Liked Songs</span>
+            </button>
+
+            <button class="nav-item" data-page="recent">
+                <i data-lucide="history"></i>
+                <span>Recently Played</span>
+            </button>
+
+            <button class="nav-item" data-page="downloads">
+                <i data-lucide="download"></i>
+                <span>Downloads</span>
+            </button>
+
+
+            <div class="playlist-heading">
+                <p class="nav-label">PLAYLISTS</p>
+
+                <button id="createPlaylistBtn" title="Create playlist">
+                    <i data-lucide="plus"></i>
+                </button>
+            </div>
+
+            <div class="playlist-list" id="sidebarPlaylists">
+
+                <button class="playlist-nav-item">
+                    <span class="playlist-dot purple"></span>
+                    Chill Vibes
+                </button>
+
+                <button class="playlist-nav-item">
+                    <span class="playlist-dot blue"></span>
+                    Workout Energy
+                </button>
+
+                <button class="playlist-nav-item">
+                    <span class="playlist-dot orange"></span>
+                    Night Drive
+                </button>
+
+                <button class="playlist-nav-item">
+                    <span class="playlist-dot pink"></span>
+                    Focus Flow
+                </button>
+
+            </div>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button class="nav-item">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </button>
+
+            <div class="user-profile">
+
+                <div class="avatar">
+                    PK
+                </div>
+
+                <div class="user-info">
+                    <strong>Prince</strong>
+                    <span>Free Account</span>
+                </div>
+
+                <button class="more-button">
+                    <i data-lucide="more-horizontal"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                <button id="menuButton">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div class="brand mini-brand">
+                    <div class="brand-icon">
+                        <i data-lucide="waves"></i>
+                    </div>
+
+                    <span class="brand-name">Sonic<span>Flow</span></span>
+                </div>
+            </div>
+
+
+            <div class="navigation-arrows">
+
+                <button id="backButton" class="circle-button">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+
+                <button id="forwardButton" class="circle-button">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+
+            </div>
+
+
+            <button class="global-search" id="globalSearch">
+
+                <i data-lucide="search"></i>
+
+                <span>What do you want to listen to?</span>
+
+                <kbd>Ctrl K</kbd>
+
+            </button>
+
+
+            <div class="topbar-actions">
+
+                <button class="icon-button" id="notificationButton">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <button class="icon-button" id="themeButton">
+                    <i data-lucide="sun"></i>
+                </button>
+
+                <div class="top-avatar">
+                    PK
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================================
+             PAGE CONTAINER
+        ========================================== -->
+
+        <div class="page-container" id="pageContainer">
+
+
+            <!-- =====================================
+                 HOME PAGE
+            ====================================== -->
+
+            <section class="page active-page" id="homePage" data-page="home">
+
+
+                <!-- HERO -->
+
+                <section class="hero">
+
+                    <div class="hero-content">
+
+                        <span class="hero-badge">
+                            <i data-lucide="sparkles"></i>
+                            YOUR DAILY SOUNDTRACK
+                        </span>
+
+                        <h1>
+                            Music that moves
+                            <span>you.</span>
+                        </h1>
+
+                        <p>
+                            Discover new sounds, revisit your favourites,
+                            and create the perfect soundtrack for every moment.
+                        </p>
+
+                        <div class="hero-buttons">
+
+                            <button class="primary-button" id="heroPlayButton">
+                                <i data-lucide="play" fill="currentColor"></i>
+                                Start Listening
+                            </button>
+
+                            <button class="secondary-button" id="exploreButton">
+                                Explore Music
+                                <i data-lucide="arrow-right"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-visual">
+
+                        <div class="floating-disc disc-one">
+                            <div class="disc-inner"></div>
+                        </div>
+
+                        <div class="floating-disc disc-two">
+                            <div class="disc-inner"></div>
+                        </div>
+
+                        <div class="equalizer">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- QUICK ACCESS -->
+
+                <section class="content-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Made for you</h2>
+                            <p>Your personalised listening picks</p>
+                        </div>
+
+                        <button class="see-all">
+                            See all
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="quick-grid" id="quickGrid">
+
+                        <article class="quick-card">
+                            <div class="quick-art gradient-one">
+                                <i data-lucide="radio"></i>
+                            </div>
+
+                            <div>
+                                <strong>Daily Mix</strong>
+                                <span>Fresh picks for you</span>
+                            </div>
+
+                            <button class="quick-play">
+                                <i data-lucide="play" fill="currentColor"></i>
+                            </button>
+                        </article>
+
+
+                        <article class="quick-card">
+                            <div class="quick-art gradient-two">
+                                <i data-lucide="zap"></i>
+                            </div>
+
+                            <div>
+                                <strong>Energy Boost</strong>
+                                <span>High energy tracks</span>
+                            </div>
+
+                            <button class="quick-play">
+                                <i data-lucide="play" fill="currentColor"></i>
+                            </button>
+                        </article>
+
+
+                        <article class="quick-card">
+                            <div class="quick-art gradient-three">
+                                <i data-lucide="moon"></i>
+                            </div>
+
+                            <div>
+                                <strong>Late Night</strong>
+                                <span>Perfect after dark</span>
+                            </div>
+
+                            <button class="quick-play">
+                                <i data-lucide="play" fill="currentColor"></i>
+                            </button>
+                        </article>
+
+
+                        <article class="quick-card">
+                            <div class="quick-art gradient-four">
+                                <i data-lucide="brain"></i>
+                            </div>
+
+                            <div>
+                                <strong>Deep Focus</strong>
+                                <span>Stay in the zone</span>
+                            </div>
+
+                            <button class="quick-play">
+                                <i data-lucide="play" fill="currentColor"></i>
+                            </button>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RECENTLY PLAYED -->
+
+                <section class="content-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Recently played</h2>
+                            <p>Jump back into your favourites</p>
+                        </div>
+
+                        <button class="see-all">
+                            See all
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="music-grid" id="recentMusicGrid">
+                        <!-- JavaScript will populate -->
+                    </div>
+
+                </section>
+
+
+                <!-- TRENDING -->
+
+                <section class="content-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Trending now</h2>
+                            <p>What everyone is listening to</p>
+                        </div>
+
+                        <button class="see-all">
+                            See all
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="music-grid" id="trendingGrid">
+                        <!-- JavaScript will populate -->
+                    </div>
+
+                </section>
+
+
+                <!-- ALBUMS -->
+
+                <section class="content-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Popular albums</h2>
+                            <p>Albums worth playing from start to finish</p>
+                        </div>
+
+                        <button class="see-all">
+                            See all
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="album-grid" id="albumGrid">
+                        <!-- JavaScript will populate -->
+                    </div>
+
+                </section>
+
+
+                <!-- ARTISTS -->
+
+                <section class="content-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Popular artists</h2>
+                            <p>Explore artists making waves</p>
+                        </div>
+
+                        <button class="see-all">
+                            See all
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="artist-grid" id="artistGrid">
+                        <!-- JavaScript will populate -->
+                    </div>
+
+                </section>
+
+
+            </section>
+
+
+            <!-- =====================================
+                 SEARCH PAGE
+            ====================================== -->
+
+            <section class="page" id="searchPage" data-page="search">
+
+                <div class="page-header">
+
+                    <span class="eyebrow">
+                        DISCOVER
+                    </span>
+
+                    <h1>Search</h1>
+
+                    <p>
+                        Find your next favourite song, artist or album.
+                    </p>
+
+                </div>
+
+
+                <div class="large-search">
+
+                    <i data-lucide="search"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search songs, artists, albums..."
+                        autocomplete="off"
+                    />
+
+                    <button id="clearSearch">
+                        <i data-lucide="x"></i>
+                    </button>
+
+                </div>
+
+
+                <div id="searchResults" data-search-results>
+
+                    <div class="search-empty">
+
+                        <div class="empty-icon">
+                            <i data-lucide="music-2"></i>
+                        </div>
+
+                        <h2>Search for something</h2>
+
+                        <p>
+                            Try searching for an artist, song or album.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 LIBRARY PAGE
+            ====================================== -->
+
+            <section class="page" id="libraryPage" data-page="library">
+
+                <div class="page-header">
+
+                    <span class="eyebrow">
+                        YOUR COLLECTION
+                    </span>
+
+                    <h1>Your Library</h1>
+
+                    <p>
+                        Everything you save, like and create.
+                    </p>
+
+                </div>
+
+
+                <div class="library-tabs">
+
+                    <button class="library-tab active">
+                        Playlists
+                    </button>
+
+                    <button class="library-tab">
+                        Albums
+                    </button>
+
+                    <button class="library-tab">
+                        Artists
+                    </button>
+
+                    <button class="library-tab">
+                        Podcasts
+                    </button>
+
+                </div>
+
+
+                <div class="library-grid" id="libraryGrid">
+                    <!-- JavaScript -->
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 LIKED SONGS
+            ====================================== -->
+
+            <section class="page" id="likedPage" data-page="liked">
+
+                <div class="liked-header">
+
+                    <div class="liked-cover">
+                        <i data-lucide="heart" fill="currentColor"></i>
+                    </div>
+
+                    <div>
+
+                        <span class="eyebrow">
+                            PLAYLIST
+                        </span>
+
+                        <h1>Liked Songs</h1>
+
+                        <p id="likedCount">
+                            0 songs
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="playlist-actions">
+
+                    <button class="primary-button" id="likedPlayButton">
+                        <i data-lucide="play" fill="currentColor"></i>
+                        Play
+                    </button>
+
+                    <button class="secondary-button">
+                        <i data-lucide="shuffle"></i>
+                        Shuffle
+                    </button>
+
+                </div>
+
+
+                <div class="song-table" id="likedSongsTable">
+
+                    <div class="song-table-header">
+                        <span>#</span>
+                        <span>Title</span>
+                        <span>Album</span>
+                        <span>Added</span>
+                        <span>Time</span>
+                        <span></span>
+                    </div>
+
+                    <!-- Songs inserted by JS -->
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 RECENT PAGE
+            ====================================== -->
+
+            <section class="page" id="recentPage" data-page="recent">
+
+                <div class="page-header">
+
+                    <span class="eyebrow">
+                        HISTORY
+                    </span>
+
+                    <h1>Recently Played</h1>
+
+                    <p>
+                        Your listening history.
+                    </p>
+
+                </div>
+
+
+                <div class="song-table" id="recentSongsTable">
+                    <!-- JavaScript -->
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 DOWNLOADS
+            ====================================== -->
+
+            <section class="page" id="downloadsPage" data-page="downloads">
+
+                <div class="page-header">
+
+                    <span class="eyebrow">
+                        OFFLINE
+                    </span>
+
+                    <h1>Downloads</h1>
+
+                    <p>
+                        Music available offline.
+                    </p>
+
+                </div>
+
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        <i data-lucide="download"></i>
+                    </div>
+
+                    <h2>No downloads yet</h2>
+
+                    <p>
+                        Your downloaded music will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         MUSIC PLAYER
+    ========================================== -->
+
+    <footer class="music-player" id="musicPlayer">
+
+
+        <!-- SONG INFO -->
+
+        <div class="now-playing">
+
+            <div class="now-playing-art" id="playerArt">
+
+                <div class="placeholder-art">
+                    <i data-lucide="music"></i>
+                </div>
+
+            </div>
+
+
+            <div class="now-playing-info">
+
+                <strong id="playerTitle">
+                    Select a song
+                </strong>
+
+                <span id="playerArtist">
+                    SonicFlow
+                </span>
+
+            </div>
+
+
+            <button class="player-like" id="playerLike">
+
+                <i data-lucide="heart"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- PLAYER CONTROLS -->
+
+        <div class="player-center">
+
+            <div class="player-controls">
+
+                <button
+                    class="player-control"
+                    id="shuffleButton"
+                    title="Shuffle"
+                >
+                    <i data-lucide="shuffle"></i>
+                </button>
+
+
+                <button
+                    class="player-control"
+                    id="previousButton"
+                    title="Previous"
+                >
+                    <i data-lucide="skip-back"></i>
+                </button>
+
+
+                <button
+                    class="play-pause"
+                    id="playPauseButton"
+                    title="Play"
+                >
+                    <i data-lucide="play" fill="currentColor"></i>
+                </button>
+
+
+                <button
+                    class="player-control"
+                    id="nextButton"
+                    title="Next"
+                >
+                    <i data-lucide="skip-forward"></i>
+                </button>
+
+
+                <button
+                    class="player-control"
+                    id="repeatButton"
+                    title="Repeat"
+                >
+                    <i data-lucide="repeat"></i>
+                </button>
+
+            </div>
+
+
+            <div class="progress-container">
+
+                <span id="currentTime">
+                    0:00
+                </span>
+
+                <div
+                    class="progress-bar"
+                    id="progressBar"
+                >
+                    <div
+                        class="progress-fill"
+                        id="progressFill"
+                    ></div>
+
+                    <div
+                        class="progress-thumb"
+                        id="progressThumb"
+                    ></div>
+                </div>
+
+                <span id="duration">
+                    0:00
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- PLAYER EXTRAS -->
+
+        <div class="player-extras">
+
+            <button
+                class="player-extra"
+                id="lyricsButton"
+                title="Lyrics"
+            >
+                <i data-lucide="mic-2"></i>
+            </button>
+
+
+            <button
+                class="player-extra"
+                id="queueButton"
+                title="Queue"
+            >
+                <i data-lucide="list-music"></i>
+            </button>
+
+
+            <button
+                class="player-extra"
+                id="visualizerButton"
+                title="Visualizer"
+            >
+                <i data-lucide="audio-lines"></i>
+            </button>
+
+
+            <div class="volume-control">
+
+                <button
+                    class="player-extra"
+                    id="muteButton"
+                >
+                    <i data-lucide="volume-2"></i>
+                </button>
+
+                <input
+                    type="range"
+                    id="volumeSlider"
+                    min="0"
+                    max="100"
+                    value="80"
+                />
+
+            </div>
+
+
+            <button
+                class="player-extra"
+                id="fullscreenPlayer"
+                title="Full screen"
+            >
+                <i data-lucide="maximize-2"></i>
+            </button>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================
+         SEARCH MODAL
+    ========================================== -->
+
+    <div
+        class="modal-overlay"
+        id="searchModal"
+    >
+
+        <div class="search-modal">
+
+            <div class="modal-search-box">
+
+                <i data-lucide="search"></i>
+
+                <input
+                    id="modalSearchInput"
+                    type="text"
+                    placeholder="Search anything..."
+                />
+
+                <button id="closeSearchModal">
+                    ESC
+                </button>
+
+            </div>
+
+
+            <div class="search-suggestions">
+
+                <p>Quick access</p>
+
+                <button>
+                    <i data-lucide="clock-3"></i>
+                    Recently played
+                </button>
+
+                <button>
+                    <i data-lucide="heart"></i>
+                    Liked songs
+                </button>
+
+                <button>
+                    <i data-lucide="music"></i>
+                    Popular music
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         QUEUE PANEL
+    ========================================== -->
+
+    <aside
+        class="queue-panel"
+        id="queuePanel"
+    >
+
+        <div class="panel-header">
+
+            <div>
+                <span class="eyebrow">UP NEXT</span>
+                <h2>Queue</h2>
+            </div>
+
+            <button id="closeQueue">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+
+        <div class="queue-tabs">
+
+            <button class="active">
+                Queue
+            </button>
+
+            <button>
+                History
+            </button>
+
+        </div>
+
+
+        <div id="queueList" class="queue-list">
+            <!-- JavaScript -->
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         LYRICS PANEL
+    ========================================== -->
+
+    <aside
+        class="lyrics-panel"
+        id="lyricsPanel"
+    >
+
+        <div class="panel-header">
+
+            <div>
+                <span class="eyebrow">NOW PLAYING</span>
+                <h2>Lyrics</h2>
+            </div>
+
+            <button id="closeLyrics">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+
+        <div class="lyrics-content" id="lyricsContent">
+
+            <p class="lyrics-muted">
+                Lyrics will appear here.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         CREATE PLAYLIST MODAL
+    ========================================== -->
+
+    <div
+        class="modal-overlay"
+        id="playlistModal"
+    >
+
+        <div class="modal-card">
+
+            <button
+                class="modal-close"
+                id="closePlaylistModal"
+            >
+                <i data-lucide="x"></i>
+            </button>
+
+            <div class="modal-icon">
+                <i data-lucide="list-music"></i>
+            </div>
+
+            <h2>Create playlist</h2>
+
+            <p>
+                Give your new playlist a name.
+            </p>
+
+            <input
+                type="text"
+                id="playlistNameInput"
+                placeholder="My Awesome Playlist"
+                maxlength="40"
+            />
+
+            <div class="modal-actions">
+
+                <button
+                    class="secondary-button"
+                    id="cancelPlaylist"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    class="primary-button"
+                    id="savePlaylist"
+                >
+                    Create playlist
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         TOAST
+    ========================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i data-lucide="check-circle-2"></i>
+
+        <span id="toastMessage">
+            Done
+        </span>
+
+    </div>
+
+
+    <!-- =========================================
+         AUDIO ENGINE
+
+         Audio source intentionally empty for now.
+         We will connect local/API audio later.
+    ========================================== -->
+
+    <audio
+        id="audioElement"
+        preload="metadata"
+    ></audio>
+
+
+</div>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================== -->
+
+<script src="data/songs.js"></script>
+<script src="data/albums.js"></script>
+<script src="data/artists.js"></script>
+<script src="data/playlists.js"></script>
+
+<script src="js/storage.js"></script>
+<script src="js/audio-engine.js"></script>
+<script src="js/player.js"></script>
+<script src="js/queue.js"></script>
+<script src="js/library.js"></script>
+<script src="js/playlist.js"></script>
+<script src="js/search.js"></script>
+<script src="js/lyrics.js"></script>
+<script src="js/visualizer.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    });
+</script>
+
+</body>
+</html>

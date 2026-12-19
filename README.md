@@ -1,5 +1,11 @@
 # SonicFlow
 
+[![SonicFlow visual tour poster](showcase/video-poster.png)](showcase/visual-tour.mp4)
+
+[Watch the 16-second tour](showcase/visual-tour.mp4) · [View the animated gallery](showcase/visual-tour.gif) · [Read the case notes](showcase/CASE-STUDY.md)
+
+Four genuine Chromium screenshots of the public interface. The tour edits stills, not live footage.
+
 **A responsive music-library and player-interface prototype by Prince Kumar.**
 
 ![SonicFlow home screen at 1440 by 900](evidence/01-home.jpg)
